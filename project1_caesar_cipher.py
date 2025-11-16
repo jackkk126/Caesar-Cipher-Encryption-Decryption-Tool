@@ -1,0 +1,21 @@
+def encrypt(text, shift):
+    result = ""
+    for char in text:
+        if char.isalpha():
+            base = 65 if char.isupper() else 97
+            result += chr((ord(char) - base + shift) % 26 + base)
+        else:
+            result += char
+    return result
+
+def decrypt(text, shift):
+    return encrypt(text, -shift)
+
+message = input("Enter message: ")
+shift = int(input("Enter shift value: "))
+
+enc = encrypt(message, shift)
+dec = decrypt(enc, shift)
+
+print("\nEncrypted Message:", enc)
+print("Decrypted Back:", dec)
